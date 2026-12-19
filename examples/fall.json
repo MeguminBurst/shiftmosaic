@@ -1,0 +1,36 @@
+{
+  "title": "秋季发布值守",
+  "date": "2027-11-07",
+  "duration": 60,
+  "step": 15,
+  "mode": "fair",
+  "people": [
+    {
+      "name": "Noah",
+      "zone": "America/New_York",
+      "from": "01:00",
+      "to": "02:00",
+      "days": [
+        7
+      ]
+    },
+    {
+      "name": "Naomi",
+      "zone": "America/Los_Angeles",
+      "from": "22:30",
+      "to": "23:30",
+      "days": [
+        6
+      ]
+    },
+    {
+      "name": "Zoe",
+      "zone": "Europe/London",
+      "from": "05:30",
+      "to": "10:30",
+      "days": [
+        7
+      ]
+    }
+  ]
+}

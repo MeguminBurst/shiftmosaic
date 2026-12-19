@@ -1,0 +1,36 @@
+{
+  "title": "春季发布值守",
+  "date": "2027-03-14",
+  "duration": 60,
+  "step": 15,
+  "mode": "overlap",
+  "people": [
+    {
+      "name": "Noah",
+      "zone": "America/New_York",
+      "from": "01:30",
+      "to": "03:30",
+      "days": [
+        7
+      ]
+    },
+    {
+      "name": "Naomi",
+      "zone": "America/Los_Angeles",
+      "from": "21:00",
+      "to": "00:30",
+      "days": [
+        6
+      ]
+    },
+    {
+      "name": "Zoe",
+      "zone": "Europe/London",
+      "from": "06:00",
+      "to": "10:00",
+      "days": [
+        7
+      ]
+    }
+  ]
+}

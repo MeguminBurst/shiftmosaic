@@ -1,0 +1,61 @@
+{
+  "title": "开源维护者周会",
+  "date": "2027-04-14",
+  "duration": 60,
+  "step": 15,
+  "mode": "fair",
+  "people": [
+    {
+      "name": "Nora",
+      "zone": "America/New_York",
+      "from": "08:00",
+      "to": "16:00",
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "name": "Tomás",
+      "zone": "Europe/Lisbon",
+      "from": "09:30",
+      "to": "18:00",
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "name": "Mira",
+      "zone": "Asia/Kolkata",
+      "from": "11:00",
+      "to": "20:00",
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "name": "小林",
+      "zone": "Asia/Shanghai",
+      "from": "13:00",
+      "to": "21:30",
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    }
+  ]
+}

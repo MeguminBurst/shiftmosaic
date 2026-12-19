@@ -1,0 +1,1054 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';form-action 'none';base-uri 'none'"
+    />
+    <title>ShiftMosaic · 跨时区会议规划器</title>
+    <style>:root {
+  --paper: #f4f4fb;
+  --violet: #474091;
+  --indigo: #2b2756;
+  --ink: #252441;
+  --muted: #6c6c86;
+  --edge: #e1e1ef;
+  --teal: #14776e;
+  background: var(--paper);
+  color: var(--ink);
+  font:
+    14px/1.55 'Segoe UI',
+    'Microsoft YaHei',
+    sans-serif;
+}
+* {
+  box-sizing: border-box;
+}
+body,
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+input,
+select,
+button {
+  font: inherit;
+  color: inherit;
+  min-width: 0;
+}
+button,
+select {
+  cursor: pointer;
+}
+button,
+input,
+select {
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--edge);
+  background: white;
+}
+button {
+  font-weight: 600;
+}
+button:hover:not(:disabled) {
+  background: #f0effb;
+  border-color: #b8b4ee;
+}
+button:disabled {
+  cursor: default;
+  opacity: 0.4;
+}
+:focus-visible {
+  outline: 3px solid #6560e2;
+  outline-offset: 2px;
+}
+small {
+  font:
+    12px Consolas,
+    monospace;
+  letter-spacing: 0.4px;
+  color: var(--muted);
+}
+[hidden] {
+  display: none !important;
+}
+.wrap {
+  max-width: 1250px;
+  width: 93%;
+  margin: auto;
+}
+header {
+  background: white;
+  border-bottom: 1px solid var(--edge);
+}
+.bar,
+.intro,
+.logo,
+.row,
+.legend,
+.legend span,
+.person,
+.local,
+.ticks,
+.slider,
+#metrics,
+#choices button,
+.days,
+footer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.bar {
+  height: 74px;
+}
+.logo {
+  font: 800 24px Arial;
+  letter-spacing: -1px;
+}
+.bar > span {
+  color: var(--muted);
+  border-left: 1px solid var(--edge);
+  padding-left: 16px;
+  margin-left: 8px;
+}
+.push {
+  flex: 1;
+}
+.bar button {
+  font-size: 13px;
+}
+#guide,
+#import {
+  border: 0;
+}
+.primary {
+  background: var(--violet);
+  color: white;
+  border-color: var(--violet);
+  padding: 9px 16px;
+}
+.primary:hover:not(:disabled) {
+  background: #302a76;
+}
+.intro {
+  padding: 23px 0 16px;
+}
+.intro small {
+  font-weight: 700;
+  color: var(--violet);
+  letter-spacing: 1.7px;
+}
+h1 {
+  font-size: 28px;
+  letter-spacing: -0.6px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.intro > div:first-child {
+  max-width: 60%;
+}
+h2 {
+  font-size: 18px;
+  letter-spacing: -0.2px;
+}
+.intro select {
+  color: var(--violet);
+  border-color: #c7c4ef;
+  background: #eeedfc;
+  font-weight: 600;
+}
+.plain {
+  border: 1px solid #d0cee6;
+}
+#filters {
+  display: flex;
+  gap: 30px;
+  flex-wrap: wrap;
+  margin-bottom: 19px;
+}
+#filters label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--muted);
+  font-size: 13px;
+}
+#filters input,
+#filters select {
+  font-size: 14px;
+  color: var(--ink);
+  height: 39px;
+  padding: 7px 10px;
+}
+#notice,
+.transition {
+  background: #fff3d8;
+  border: 1px solid #f1deb3;
+  border-radius: 8px;
+  padding: 11px 14px;
+  color: #77561d;
+  overflow-wrap: anywhere;
+  font-size: 13px;
+  margin: 12px 0;
+}
+.card,
+.selection {
+  border-radius: 16px;
+  background: white;
+  box-shadow: 0 3px 18px #34247005;
+  border: 1px solid var(--edge);
+  min-width: 0;
+}
+.sectionTitle {
+  padding: 18px 22px 14px;
+}
+#n {
+  font-size: 12px;
+  background: #f0eefc;
+  color: var(--violet);
+  border-radius: 18px;
+  padding: 3px 10px;
+}
+.legend {
+  font-size: 12px;
+  color: var(--muted);
+  gap: 17px;
+}
+.legend span {
+  gap: 6px;
+}
+.legend i {
+  width: 11px;
+  height: 11px;
+  border-radius: 3px;
+  background: #54bca8;
+}
+.legend span:nth-child(2) i {
+  background: #efb660;
+}
+.legend span:nth-child(3) i {
+  background: #e8e9f2;
+}
+#chart {
+  padding: 0 22px;
+}
+#chart .chartRow {
+  display: grid;
+  grid-template-columns: 192px minmax(0, 1fr) 268px;
+  gap: 19px;
+  align-items: center;
+  border-top: 1px solid #f0eff6;
+  min-height: 66px;
+}
+#chart .axis,
+#chart .slider {
+  min-height: 34px;
+  font-size: 12px;
+  color: var(--muted);
+  border: 0;
+}
+.ticks {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 0;
+  font: 12px Consolas;
+}
+.person {
+  border: 0;
+  padding: 4px 0;
+  text-align: left;
+  background: transparent;
+  min-width: 0;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.person b {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #292748;
+  font: 700 15px Arial;
+}
+.person span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.person small,
+.local small {
+  display: block;
+  margin-top: 3px;
+  letter-spacing: 0;
+  font:
+    12px 'Segoe UI',
+    'Microsoft YaHei',
+    sans-serif;
+  white-space: normal;
+}
+.track {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--count), minmax(0, 1fr));
+  height: 34px;
+  border-radius: 5px;
+  cursor: crosshair;
+}
+.track i {
+  border-right: 1px solid white;
+  background: #e8e9f2;
+  border-radius: 2px;
+}
+.track .full {
+  background: #54bca8;
+}
+.track .part {
+  background: #efb660;
+}
+.track i:hover {
+  background: var(--violet);
+}
+.cursor {
+  position: absolute;
+  width: calc(100% / var(--count));
+  top: -5px;
+  bottom: -5px;
+  background: #403684;
+  border-radius: 4px;
+  box-shadow: 0 0 0 2px white;
+  pointer-events: none;
+}
+.local {
+  gap: 6px;
+  justify-content: space-between;
+}
+.local strong {
+  font: 600 15px Consolas;
+  white-space: nowrap;
+}
+.local small {
+  font-size: 11px;
+}
+.state {
+  padding: 4px 10px;
+  border-radius: 15px;
+  background: #e0f4ee;
+  color: #136758;
+  font-size: 12px;
+  white-space: nowrap;
+}
+.state.bad {
+  background: #fff1d9;
+  color: #88531b;
+}
+#scrub {
+  appearance: none;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 18px;
+  border: 0;
+  cursor: pointer;
+}
+#scrub::-webkit-slider-runnable-track {
+  height: 4px;
+  background: #dedcf3;
+  border-radius: 3px;
+}
+#scrub::-webkit-slider-thumb {
+  appearance: none;
+  border-radius: 50%;
+  width: 16px;
+  height: 16px;
+  border: 3px solid #fff;
+  box-shadow: 0 0 0 1px var(--violet);
+  margin-top: -6px;
+  background: var(--violet);
+}
+#chart .slider span:first-child {
+  font: 700 14px Consolas;
+  color: var(--violet);
+}
+.foot {
+  font-size: 12px;
+  color: var(--muted);
+  padding: 10px 22px 15px;
+}
+#hover {
+  color: var(--violet);
+  font-weight: 600;
+}
+#dst {
+  padding: 0 22px;
+}
+.transition {
+  margin: 0 0 12px;
+}
+.transition b {
+  margin-right: 14px;
+}
+.transition.active {
+  border-color: #e8bc64;
+}
+.bottom {
+  display: grid;
+  grid-template-columns: minmax(370px, 0.91fr) minmax(0, 1.2fr);
+  gap: 18px;
+  margin: 18px 0;
+}
+.selection {
+  background: var(--indigo);
+  position: relative;
+  overflow: hidden;
+  color: white;
+  padding: 21px 26px;
+  border: 0;
+}
+.selection > * {
+  position: relative;
+  z-index: 1;
+}
+.selection::before,
+.selection::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.selection::before {
+  width: 260px;
+  height: 260px;
+  background: #363163;
+  right: -78px;
+  top: -81px;
+  box-shadow:
+    0 0 0 28px #343061,
+    0 0 0 57px #312c5e;
+}
+.selection::after {
+  height: 78px;
+  width: 78px;
+  background: #fbd976;
+  right: 53px;
+  top: 69px;
+  box-shadow: 0 0 0 9px #f9df8311;
+}
+#rank {
+  font-size: 13px;
+  color: #f8e5aa;
+  font-weight: 600;
+}
+.selection button {
+  color: white;
+  background: #ffffff12;
+  border-color: #ffffff40;
+  padding: 3px 10px;
+}
+.selection button:hover:not(:disabled) {
+  background: #ffffff25;
+}
+#instant {
+  font: 600 36px/1.3 Consolas;
+  letter-spacing: -1px;
+  margin: 7px 0 3px;
+}
+#when,
+#advice {
+  font-size: 13px;
+  color: #ccc9e6;
+}
+#metrics {
+  margin: 17px 0 12px;
+  gap: 20px;
+  justify-content: space-between;
+  border-top: 1px solid #ffffff23;
+  padding-top: 11px;
+}
+#metrics div {
+  flex: 1;
+}
+#metrics b {
+  font: 600 24px Consolas;
+  display: block;
+}
+#metrics span {
+  font-size: 12px;
+  color: #cecae7;
+}
+#advice {
+  overflow-wrap: anywhere;
+}
+.recommendations {
+  padding: 0 19px 10px;
+}
+.recommendations .sectionTitle {
+  padding: 17px 7px 10px;
+}
+#choices button {
+  width: 100%;
+  text-align: left;
+  font-weight: 400;
+  border-color: transparent;
+  border-radius: 9px;
+  padding: 12px 10px;
+  gap: 13px;
+  margin-bottom: 1px;
+}
+#choices [aria-pressed='true'] {
+  background: #f0eefd;
+  border-color: #c8c5f5;
+  color: var(--violet);
+}
+#choices b {
+  font: 600 15px Consolas;
+  white-space: nowrap;
+}
+#choices span {
+  font-size: 13px;
+  color: #5d5d75;
+  min-width: 74px;
+}
+#choices span:last-child {
+  min-width: 98px;
+}
+footer {
+  font-size: 12px;
+  color: var(--muted);
+  padding: 0 0 20px;
+}
+dialog {
+  width: min(600px, 94vw);
+  border: 0;
+  border-radius: 17px;
+  padding: 25px;
+  color: var(--ink);
+}
+dialog::backdrop {
+  background: #19163577;
+}
+dialog p {
+  margin: 10px 0 15px;
+  color: #55556d;
+}
+dialog h3 {
+  font-size: 15px;
+}
+#editor {
+  width: min(1110px, 94vw);
+}
+.titleEdit {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 18px 0;
+  font-weight: 600;
+}
+.titleEdit input {
+  flex: 1;
+}
+#people {
+  max-height: 55vh;
+  overflow: auto;
+  margin-bottom: 15px;
+}
+.member {
+  display: grid;
+  grid-template-columns: 1fr 1.65fr 1fr 1fr auto auto;
+  align-items: end;
+  gap: 10px;
+  padding: 14px 3px;
+  border-top: 1px solid var(--edge);
+}
+.member label {
+  color: var(--muted);
+  font-size: 12px;
+}
+.member input {
+  display: block;
+  width: 100%;
+  padding: 8px 9px;
+  font-size: 14px;
+  height: 40px;
+  color: var(--ink);
+  margin-top: 3px;
+}
+.days {
+  gap: 2px;
+}
+.days label {
+  position: relative;
+}
+.days input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  margin: 0;
+  cursor: pointer;
+}
+.days span {
+  display: block;
+  padding: 9px 8px;
+  border-radius: 6px;
+  background: #edf0f6;
+  font-size: 13px;
+}
+.days input:checked + span {
+  background: var(--violet);
+  color: white;
+}
+.days input:focus-visible + span {
+  outline: 2px solid #f89325;
+}
+.remove {
+  font-size: 12px;
+  color: #a8382a;
+  padding: 9px;
+}
+#error {
+  color: #a8382a;
+}
+@media (max-width: 1100px) {
+  #chart .chartRow {
+    grid-template-columns: 168px minmax(0, 1fr) 225px;
+    gap: 11px;
+  }
+  .local {
+    flex-wrap: wrap;
+  }
+  .state {
+    padding: 3px 7px;
+    font-size: 11px;
+  }
+  .member {
+    grid-template-columns: 1fr 1.4fr 1fr 1fr;
+  }
+  .days {
+    grid-column: 1/4;
+  }
+  #filters {
+    gap: 12px;
+  }
+  #choices button {
+    gap: 8px;
+  }
+  #choices span,
+  #choices span:last-child {
+    font-size: 12px;
+    min-width: 0;
+  }
+  .selection::after {
+    width: 48px;
+    height: 48px;
+    right: 32px;
+    top: 75px;
+  }
+  .bar > span {
+    display: none;
+  }
+}
+@media (max-width: 940px) {
+  .bottom {
+    grid-template-columns: 1fr;
+  }
+  .selection::after {
+    right: 60px;
+  }
+  #filters {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #filters label {
+    justify-content: space-between;
+  }
+  #filters input,
+  #filters select {
+    width: 65%;
+  }
+  #chart .chartRow {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px;
+    padding: 11px 0;
+  }
+  #chart .track {
+    grid-column: 1/-1;
+    grid-row: 2;
+    height: 22px;
+  }
+  #chart .axis,
+  #chart .slider {
+    padding: 5px 0;
+  }
+  .axis > span {
+    display: none;
+  }
+  .ticks {
+    grid-column: 1/-1;
+  }
+  .slider input {
+    grid-column: 1/-1;
+    grid-row: 2;
+  }
+  .foot {
+    flex-wrap: wrap;
+    gap: 3px;
+  }
+  .local {
+    justify-content: end;
+  }
+  .person {
+    padding: 0;
+  }
+}
+@media (max-width: 660px) {
+  .wrap {
+    width: 94%;
+  }
+  .bar {
+    height: auto;
+    padding: 10px 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+  }
+  .bar .push {
+    display: none;
+  }
+  .bar .logo {
+    grid-column: 1/3;
+  }
+  .logo {
+    font-size: 20px;
+  }
+  .logo svg {
+    width: 32px;
+    height: 32px;
+  }
+  .bar button {
+    font-size: 12px;
+    padding: 7px 10px;
+  }
+  #import,
+  #save,
+  #ics {
+    border: 1px solid #dedaec;
+    white-space: nowrap;
+  }
+  .intro {
+    padding: 14px 0 11px;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .intro > div:first-child {
+    max-width: 100%;
+    width: 100%;
+  }
+  h1 {
+    font-size: 22px;
+  }
+  .intro .push {
+    display: none;
+  }
+  #filters {
+    gap: 8px;
+    margin-bottom: 11px;
+  }
+  #filters label {
+    display: block;
+    font-size: 12px;
+  }
+  #filters input,
+  #filters select {
+    margin-top: 4px;
+    width: 100%;
+  }
+  .sectionTitle {
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 13px;
+  }
+  .legend {
+    width: 100%;
+    gap: 10px;
+  }
+  .legend span {
+    font-size: 11px;
+  }
+  #chart {
+    padding: 0 11px;
+  }
+  #chart .chartRow {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .local {
+    text-align: right;
+    gap: 4px;
+  }
+  .local strong {
+    font-size: 13px;
+    white-space: normal;
+  }
+  .local small {
+    font-size: 11px;
+  }
+  .person small {
+    font-size: 11px;
+  }
+  .person {
+    gap: 6px;
+  }
+  .person b {
+    width: 26px;
+    height: 26px;
+    font-size: 13px;
+  }
+  .track i {
+    border-radius: 0;
+  }
+  .cursor {
+    min-width: 4px;
+  }
+  .foot {
+    padding: 8px 10px 13px;
+  }
+  .foot .push {
+    display: none;
+  }
+  #dst {
+    padding: 0 10px;
+  }
+  .transition b {
+    display: block;
+  }
+  .selection {
+    padding: 15px 18px;
+  }
+  .selection::after {
+    right: 32px;
+    width: 36px;
+    height: 36px;
+    top: 68px;
+  }
+  #instant {
+    font-size: 28px;
+  }
+  .recommendations {
+    padding: 0 9px 10px;
+  }
+  .recommendations .sectionTitle {
+    padding: 14px 4px;
+  }
+  #choices button {
+    display: grid;
+    grid-template-columns: 20px 1fr 1fr;
+    gap: 3px 9px;
+    padding: 9px;
+  }
+  #choices small {
+    grid-row: 1/3;
+  }
+  #choices b {
+    grid-column: 2/-1;
+  }
+  #choices .push {
+    display: none;
+  }
+  .member {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .days {
+    grid-column: 1/-1;
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+  }
+  .days span {
+    padding: 8px 0;
+    text-align: center;
+  }
+  .member .remove {
+    grid-column: 2/3;
+  }
+  dialog {
+    padding: 15px;
+  }
+  footer {
+    font-size: 11px;
+    flex-wrap: wrap;
+  }
+  .transition {
+    font-size: 12px;
+  }
+  .bottom {
+    margin: 12px 0;
+    gap: 12px;
+  }
+}
+</style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <div class="logo">
+          <svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true">
+            <rect width="40" height="40" fill="#34316b" rx="12" />
+            <path d="M20 6a14 14 0 0 0 0 28Z" fill="#feda78" />
+            <path d="M20 6a14 14 0 0 1 0 28q14-14 0-28" fill="#afa4ff" />
+            <circle cx="24" cy="20" r="4" fill="white" /></svg
+          >ShiftMosaic
+        </div>
+        <span>跨时区会议规划</span>
+        <div class="push"></div>
+        <button id="guide">规则说明</button><button id="import">导入方案</button
+        ><input hidden type="file" id="file" accept=".json,application/json" /><button id="save">
+          保存方案
+        </button>
+        <button id="ics" class="primary">导出日历 ↓</button>
+      </div>
+    </header>
+    <main class="wrap">
+      <section class="intro">
+        <div>
+          <small>MEETING PLANNER</small>
+          <h1 id="title"></h1>
+        </div>
+        <div class="push"></div>
+        <select id="example" aria-label="切换示例">
+          <option value="team">四地周会</option>
+          <option value="balance">分担加班</option>
+          <option value="spring">春季跳时</option>
+          <option value="fall">秋季回拨</option>
+          <option disabled value="custom">自定义方案</option></select
+        ><button id="team" class="plain">编辑团队</button>
+      </section>
+      <section id="filters">
+        <label>起始日 · UTC <input type="date" id="date" min="2000-01-01" max="2099-12-31" /></label>
+        <label
+          >会议时长
+          <select id="duration"></select
+        ></label>
+        <label
+          >起点步长
+          <select id="step"></select
+        ></label>
+        <label
+          >排序偏好
+          <select id="mode">
+            <option value="fair">个人公平优先</option>
+            <option value="overlap">共同时间优先</option>
+          </select></label
+        >
+      </section>
+      <div id="notice" hidden role="alert"></div>
+      <section class="card">
+        <div class="row sectionTitle">
+          <h2>团队时间轴</h2>
+          <span id="n"></span>
+          <div class="push"></div>
+          <div class="legend">
+            <span><i></i>全程在班</span><span><i></i>部分在班</span><span><i></i>全程班外</span>
+          </div>
+        </div>
+        <div id="chart"></div>
+        <div class="row foot">
+          <small id="hover"></small>
+          <div class="push"></div>
+          <span>每格代表一个候选起点，颜色按整场会议计算。</span>
+        </div>
+        <div id="dst"></div>
+      </section>
+      <section class="bottom">
+        <div class="selection">
+          <div class="row">
+            <span id="rank"></span>
+            <div class="push"></div>
+            <button id="prev" aria-label="前一个时段">←</button
+            ><button id="next" aria-label="后一个时段">→</button>
+          </div>
+          <h2 id="instant"></h2>
+          <p id="when"></p>
+          <div id="metrics"></div>
+          <p id="advice" role="status"></p>
+        </div>
+        <div class="card recommendations">
+          <div class="row sectionTitle">
+            <h2>推荐窗口</h2>
+            <div class="push"></div>
+            <small id="total"></small>
+          </div>
+          <div id="choices"></div>
+        </div>
+      </section>
+      <footer>
+        时间均根据运行环境的时区规则换算。当前页不会持久保存输入。
+        <div class="push"></div>
+        SHIFTMOSAIC / 0.1.0
+      </footer>
+    </main>
+    <dialog id="editor">
+      <div class="row">
+        <h2>团队与排班</h2>
+        <div class="push"></div>
+        <button class="close">取消</button><button id="apply" class="primary">应用排班</button>
+      </div>
+      <label class="titleEdit">会议名称<input id="meeting" maxlength="100" /></label>
+      <p>勾选班次开始的当地星期。结束早于开始表示跨夜，相同表示全天。支持 IANA 时区名称。</p>
+      <div id="people"></div>
+      <datalist id="zones"></datalist>
+      <div class="row"><button id="add">＋ 添加成员</button><span id="error" role="alert"></span></div>
+    </dialog>
+    <dialog id="help">
+      <div class="row">
+        <h2>如何挑选时间</h2>
+        <div class="push"></div>
+        <button class="close">关闭</button>
+      </div>
+      <h3>先定候选起点</h3>
+      <p>
+        在指定 UTC 日期内从 00:00 开始，以 15、30 或 60
+        分钟枚举会议起点。会议可以延伸到次日。点击任意色块或用方向键逐步移动。
+      </p>
+      <h3>逐分钟检查本地班次</h3>
+      <p>
+        按真实经过的每一分钟，将 UTC
+        时刻投影到各成员的当地时钟，再判断是否在班。班次含开始、不含结束，跨夜部分属于前一天开始的班次。春季跳过的分钟不会出现，秋季重复的分钟按实际两段计算。
+      </p>
+      <h3>两种排序有何区别？</h3>
+      <p>
+        公平优先先减少单人最长班外分钟，再比较团队班外总分钟、个人班外分钟的平方和及共同在班时间。共同时间优先先最大化所有人同时在班的分钟，再尽量减少团队班外总分钟。平局优先选择靠近班次中点的时刻，再选择更早的
+        UTC 起点。
+      </p>
+      <h3>日历导出</h3>
+      <p>
+        导出单次 UTC 事件，描述包含成员姓名、时区和当地起止时间。新导出会生成新的
+        UID，反复导入可能重复。不会发送邀请或检查已有日历。分享文件前请检查成员信息。
+      </p>
+    </dialog>
+    <script>"use strict";(()=>{var Z=e=>String(e).padStart(2,"0"),v=e=>Z(Math.floor(e/60))+":"+Z(e%60),w=e=>"UTC"+(e<0?"−":"+")+v(Math.abs(e)),F=e=>new Date(e).toISOString().slice(0,16)+"Z";function C(e){if(typeof e!="string"||!/^([01][0-9]|2[0-3]):[0-5][0-9]$/.test(e))throw Error("时间须采用 HH:MM 格式。");return Number(e.slice(0,2))*60+Number(e.slice(3))}function P(e,t,n){if(typeof e!="string"||!e.trim()||e.length>n||/[\u0000-\u001F\u007F]/u.test(e))throw Error(t+"须为 1 到 "+n+" 个字符的单行文本。");return e.trim()}function G(e){if(!/^[A-Za-z0-9_+-]+(?:\/[A-Za-z0-9_+-]+)*$/.test(e)||/^[+-]/.test(e))throw Error("需要 IANA 时区名称。");try{return new Intl.DateTimeFormat("en-GB",{timeZone:e,calendar:"iso8601",numberingSystem:"latn",hourCycle:"h23",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit"})}catch{throw Error("运行环境无法识别时区 "+e)}}function le(e){let t=e;if(typeof t?.date!="string"||!/^20\d\d-\d\d-\d\d$/.test(t.date)||!Number.isFinite(Date.parse(t.date))||new Date(t.date).toISOString().slice(0,10)!==t.date)throw Error("请选择 2000 到 2099 年的有效日期。");if(![15,30,45,60,90,120].includes(t.duration)||![15,30,60].includes(t.step))throw Error("不支持的时长或采样步长。");if(!["fair","overlap"].includes(t.mode))throw Error("未知的排序方式。");if(!Array.isArray(t.people)||t.people.length<1||t.people.length>10)throw Error("支持 1 到 10 名参与者。");let n=t.people.map((o,d)=>{let u=P(o?.name,"成员 "+(d+1)+" 的姓名",36),f=P(o.zone,"时区",80);if(G(f),C(o.from),C(o.to),!Array.isArray(o.days)||o.days.length>7||new Set(o.days).size!==o.days.length||o.days.some(a=>!Number.isInteger(a)||a<1||a>7))throw Error("工作日用 1 至 7 的不重复整数表示。");return{name:u,zone:f,from:o.from,to:o.to,days:[...o.days]}});return{title:P(t.title,"会议名称",100),date:t.date,duration:t.duration,step:t.step,mode:t.mode,people:n}}function ie(e,t){let n={};for(let f of t.formatToParts(e))f.type!=="literal"&&(n[f.type]=f.value);let o=n.year+"-"+n.month+"-"+n.day,d=Date.UTC(+n.year,+n.month-1,+n.day),u=Number(n.hour)%24*60+Number(n.minute);return{date:o,minute:u,day:new Date(d).getUTCDay()||7,offset:(d-e)/6e4+u}}function ce(e,t,n,o){let d=(n-t+1440)%1440||1440,u=(e.minute-t+1440)%1440,f=e.minute<t?e.day===1?7:e.day-1:e.day,a=u<d&&o.has(f),l=a?Math.round(1e3*Math.abs(2*u+1-d)/d):1e3;return{active:a,edge:l}}function R(e){let t=[0];for(let n of e)t.push(t.at(-1)+n);return t}function de(e,t,n){return(n==="fair"?e.worst-t.worst||e.lost-t.lost||e.squared-t.squared||t.shared-e.shared:t.shared-e.shared||e.lost-t.lost||e.worst-t.worst||e.squared-t.squared)||e.middle-t.middle||e.minute-t.minute}function U(e){let t=le(e),n=Date.parse(t.date+"T00:00:00Z"),o=1440-t.step+t.duration,d=new Map,u=[],f=t.people.map(s=>{let p=C(s.from),b=C(s.to),y=new Set(s.days);if(!d.has(s.zone)){let m=G(s.zone);d.set(s.zone,Array.from({length:o+1},(h,S)=>ie(n+S*6e4,m)))}let M=d.get(s.zone),E=[],k=[],A=[];return M.forEach((m,h)=>{h&&m.offset!==M[h-1].offset&&E.push({at:h,before:M[h-1],after:m,delta:m.offset-M[h-1].offset});let S=ce(m,p,b,y);k.push(Number(S.active)),A.push(S.edge)}),u.push(E),{readings:M,free:k,available:R(k),margin:R(A),events:E}}),a=R(Array.from({length:o},(s,p)=>Number(f.every(b=>b.free[p])))),l=[];for(let s=0;s<1440;s+=t.step){let p=s+t.duration,b=0,y=f.map(({readings:m,available:h,margin:S,events:se})=>(b+=S[p]-S[s],{start:m[s],end:m[p],outside:t.duration-(h[p]-h[s]),transitions:se.filter(W=>s<W.at&&W.at<=p)})),M=y.reduce((m,h)=>m+h.outside,0),E=Math.max(...y.map(m=>m.outside)),k=y.reduce((m,h)=>m+h.outside**2,0),A=y.filter(m=>!m.outside).length;l.push({minute:s,start:n+s*6e4,end:n+p*6e4,local:y,full:A,lost:M,worst:E,squared:k,middle:b,shared:a[p]-a[s]})}return{plan:t,slots:l,ranked:[...l].sort((s,p)=>de(s,p,t.mode)),changes:u}}var j=e=>new Date(e).toISOString().slice(0,19).replaceAll("-","").replaceAll(":","")+"Z",K=e=>e.replaceAll("\\","\\\\").replace(/\r\n?|\n/g,"\\n").replace(/[,;]/g,"\\$&");function ue(e){let t=new TextEncoder,n=0,o="";for(let d of e){let u=t.encode(d).length;n+u>75&&(o+=`\r
+ `,n=1),o+=d,n+=u}return o}function Y(e,t){let n=e.people.map((d,u)=>{let{start:f,end:a,outside:l}=t.local[u];return`${d.name} · ${d.zone} · ${f.date} ${v(f.minute)} ${w(f.offset)} → ${a.date} ${v(a.minute)} ${w(a.offset)} · ${l} min outside shift`}).join(`
+`);return["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//ShiftMosaic//Meeting Planner 0.1//EN","CALSCALE:GREGORIAN","BEGIN:VEVENT","UID:"+crypto.randomUUID()+"@shiftmosaic.invalid","DTSTAMP:"+j(Date.now()),"DTSTART:"+j(t.start),"DTEND:"+j(t.end),"SUMMARY:"+K(e.title),"DESCRIPTION:"+K(n),"END:VEVENT","END:VCALENDAR"].map(ue).join(`\r
+`)+`\r
+`}var D=[1,2,3,4,5],N={title:"开源维护者周会",date:"2027-04-14",duration:60,step:15,mode:"fair",people:[{name:"Nora",zone:"America/New_York",from:"08:00",to:"16:00",days:D},{name:"Tomás",zone:"Europe/Lisbon",from:"09:30",to:"18:00",days:D},{name:"Mira",zone:"Asia/Kolkata",from:"11:00",to:"20:00",days:D},{name:"小林",zone:"Asia/Shanghai",from:"13:00",to:"21:30",days:D}]},z={title:"春季发布值守",date:"2027-03-14",duration:60,step:15,mode:"overlap",people:[{name:"Noah",zone:"America/New_York",from:"01:30",to:"03:30",days:[7]},{name:"Naomi",zone:"America/Los_Angeles",from:"21:00",to:"00:30",days:[6]},{name:"Zoe",zone:"Europe/London",from:"06:00",to:"10:00",days:[7]}]},pe={title:"秋季发布值守",date:"2027-11-07",duration:60,step:15,mode:"fair",people:[{...z.people[0],from:"01:00",to:"02:00"},{...z.people[1],from:"22:30",to:"23:30"},{...z.people[2],from:"05:30",to:"10:30"}]},me={title:"远程合并评审",date:"2027-04-14",duration:60,step:15,mode:"fair",people:[{...N.people[0],from:"09:00",to:"17:00"},{...N.people[1],from:"14:00",to:"20:00"},{...N.people[3],from:"11:00",to:"21:00"}]},J={team:N,spring:z,fall:pe,balance:me};var r=e=>document.getElementById(e),c=e=>r(e),T=e=>e.replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;"),Q="一二三四五六日".split(""),ee=r("editor"),X=["#e2dcff","#c8eee4","#ffe7bc","#ffd7df","#d8e6ff"],$=U(N),i=$.plan,g=$.ranked[0],x=[],te="team",q=e=>e.slice(5).replace("-","/"),O=e=>v(e.minute)+" – "+v((e.minute+i.duration)%1440)+(e.minute+i.duration>=1440?" ⁺¹":"");function ne(e,t,n){let o=document.createElement("a");o.download=e,o.href=URL.createObjectURL(new Blob([n],{type:t})),o.click(),setTimeout(()=>URL.revokeObjectURL(o.href),2500)}function _(){r("title").textContent=i.title,c("example").value=te,c("duration").value=String(i.duration),c("step").value=String(i.step),c("date").value=i.date,c("mode").value=i.mode,r("n").textContent=i.people.length+" 位成员",r("total").textContent=$.slots.length+" 个起点 · 前 4 名"}function I(e,t="custom"){$=U(e),i=$.plan,g=$.ranked[0],te=t,r("notice").hidden=!0,_(),L()}function H(e){try{e()}catch(t){_(),r("notice").hidden=!1,r("notice").textContent=t.message}}function fe(){let e=g.minute/i.step,t=Array.from({length:12},(a,l)=>`<span>${String(2*l).padStart(2,"0")}</span>`).join(""),n=$.slots,o=i.people.map((a,l)=>{let s=n.map(m=>{let h=m.local[l].outside;return`<i class="${h===0?"full":h===i.duration?"away":"part"}"></i>`}).join(""),p=g.local[l],{start:b,end:y}=p,M=a.zone.split("/").at(-1).replaceAll("_"," "),E=q(b.date)+" 周"+["日","一","二","三","四","五","六"][b.day%7],k=b.date===y.date?"":q(y.date)+" ",A=w(b.offset)+(b.offset===y.offset?"":" → "+w(y.offset));return`<div class="chartRow">
+ <button class="person" data-id="${l}" title="${T(a.zone+" · "+a.from+" – "+a.to)}"><b style="background:${X[l%X.length]}">${T([...a.name][0])}</b><span>${T(a.name)}<small>${T(M)} · ${a.from}–${a.to}</small></span></button>
+ <div class="track" data-line="${l}">${s}<span class="cursor" style="left:${e/n.length*100}%"></span></div>
+ <div class="local"><div><strong>${v(b.minute)} → ${k}${v(y.minute)}</strong><small>${E} · ${A}</small></div>
+ <b class="state ${p.outside?"bad":""}">${p.outside?"班外 "+p.outside+"′":"在班"}</b></div>
+ </div>`}).join("");r("chart").innerHTML=`<div class="chartRow axis"><span>成员 / 当地班次</span><div class="ticks">${t}</div><span>当地时间与偏移</span></div>${o}
+ <div class="chartRow slider"><span>UTC　${v(g.minute)}</span><input id="scrub" type="range" aria-label="选择 UTC 起点" min="0" max="${n.length-1}" value="${e}" step="1"><span>← → 逐格调整</span></div>`,r("chart").style.setProperty("--count",String(n.length));function d(a){let l=a.currentTarget.getBoundingClientRect();return n[Math.min(n.length-1,Math.max(0,Math.floor((a.clientX-l.left)/l.width*n.length)))]}let u=a=>{r("hover").textContent="UTC "+O(a)+"　·　"+a.full+" / "+i.people.length+" 全程在班"};u(g),document.querySelectorAll(".track").forEach(a=>{a.onclick=l=>{g=d(l),L()},a.onmousemove=l=>u(d(l)),a.onmouseleave=()=>u(g)}),r("scrub").oninput=()=>{g=n[Number(c("scrub").value)],u(g),document.querySelectorAll(".cursor").forEach(a=>a.style.left=g.minute/1440*100+"%"),oe()},r("scrub").onchange=()=>{L(),r("scrub").focus({preventScroll:!0})},document.querySelectorAll(".person").forEach(a=>a.onclick=()=>ae(Number(a.dataset.id)));let f=$.changes.flatMap((a,l)=>a.map(s=>{let p=g.local[l].transitions.includes(s);return`<div class="transition ${p?"active":""}"><b>${T(i.people[l].name)} · ${s.delta>0?"跳过":"回拨"} ${Math.abs(s.delta)} 分钟</b>当地 ${q(s.after.date)}　${v(s.before.minute)} → ${v(s.after.minute)}　${w(s.before.offset)} → ${w(s.after.offset)}　${p?"所选会议跨越此变化":""}</div>`}));r("dst").innerHTML=f.join("")}function oe(){let e=g,t=$.ranked.indexOf(e)+1;r("rank").textContent=t===1?"★　首选时段":"当前排名　#"+t,r("instant").textContent=O(e),r("when").textContent=F(e.start).slice(0,10)+"　UTC　/　"+i.duration+" 分钟",r("metrics").innerHTML=[[e.shared,"共同在班"],[e.worst,"单人最长班外"],[e.lost,"班外总人分钟"]].map(([n,o])=>`<div><b>${n}</b><span>${o}</span></div>`).join(""),r("advice").textContent=e.local.some(n=>n.transitions.length)?"当地时钟发生变化，会议实际经过 "+i.duration+" 分钟。":e.lost===0?"所有成员都可以在工作时段内参会。":"班外时间最多的成员为 "+i.people.filter((n,o)=>e.local[o].outside===e.worst).map(n=>n.name).join("、")+"。",r("choices").innerHTML=$.ranked.slice(0,4).map((n,o)=>`<button aria-pressed="${n===e}"><small>0${o+1}</small><b>${O(n)} UTC</b><div class="push"></div><span>共同 ${n.shared}′</span><span>最长班外 ${n.worst}′</span></button>`).join(""),r("choices").querySelectorAll("button").forEach((n,o)=>n.onclick=()=>{g=$.ranked[o],L(),r("choices").querySelectorAll("button")[o].focus({preventScroll:!0})}),r("prev").toggleAttribute("disabled",e.minute===0),r("next").toggleAttribute("disabled",e===$.slots.at(-1))}function L(){fe(),oe()}function re(e){let t=$.slots[g.minute/i.step+e];t&&(g=t,L())}r("prev").onclick=()=>re(-1);r("next").onclick=()=>re(1);r("example").onchange=()=>H(()=>{let e=c("example").value;I(J[e],e)});for(let[e,t]of[["duration",[15,30,45,60,90,120]],["step",[15,30,60]]])r(e).innerHTML=t.map(n=>`<option value="${n}">${n} 分钟</option>`).join("");for(let e of["date","duration","step","mode"])r(e).onchange=()=>H(()=>I({...i,date:c("date").value,duration:Number(c("duration").value),step:Number(c("step").value),mode:c("mode").value}));r("save").onclick=()=>ne("shiftmosaic.json","application/json",JSON.stringify(i,null,2));r("ics").onclick=()=>H(()=>ne("shiftmosaic-"+i.date+".ics","text/calendar;charset=utf-8",Y(i,g)));r("guide").onclick=()=>r("help").showModal();document.querySelectorAll(".close").forEach(e=>e.onclick=()=>e.closest("dialog").close());r("import").onclick=()=>c("file").click();c("file").onchange=async()=>{let e=c("file").files?.[0];if(e){try{if(e.size>1e5)throw Error("文件超过 100 KB。");let t=JSON.parse(new TextDecoder("utf-8",{fatal:!0}).decode(await e.arrayBuffer()));I(t)}catch(t){H(()=>{throw t})}c("file").value=""}};function B(){x=x.map((e,t)=>({name:c("name"+t).value,zone:c("zone"+t).value,from:c("from"+t).value,to:c("to"+t).value,days:Q.flatMap((n,o)=>c("day"+t+"-"+o).checked?[o+1]:[])}))}function V(){r("people").innerHTML=x.map((e,t)=>`<section class="member">
+ <label>姓名<input id="name${t}" maxlength="36" value="${T(e.name)}"></label>
+ <label>时区<input id="zone${t}" list="zones" maxlength="80" value="${T(e.zone)}"></label>
+ <label>开始<input type="time" id="from${t}" value="${e.from}"></label>
+ <label>结束<input type="time" id="to${t}" value="${e.to}"></label>
+ <div class="days">${Q.map((n,o)=>`<label><input type="checkbox" id="day${t}-${o}" ${e.days.includes(o+1)?"checked":""}><span>${n}</span></label>`).join("")}</div>
+ <button class="remove" ${x.length===1?"disabled":""}>移除</button>
+ </section>`).join(""),r("people").querySelectorAll(".remove").forEach((e,t)=>e.onclick=()=>{B(),x.splice(t,1),V()}),r("add").toggleAttribute("disabled",x.length>=10)}function ae(e=0){x=structuredClone(i.people),r("error").textContent="",c("meeting").value=i.title,V(),ee.showModal(),c("name"+e).focus()}r("team").onclick=()=>ae();r("add").onclick=()=>{B(),x.push({name:"新成员",zone:"UTC",from:"09:00",to:"17:00",days:[1,2,3,4,5]}),V(),c("name"+(x.length-1)).select()};r("apply").onclick=()=>{B();try{I({...i,title:c("meeting").value,people:x}),ee.close()}catch(e){r("error").textContent=e.message}};var he=new Set(["UTC","Asia/Kolkata",...Intl.supportedValuesOf("timeZone")]);r("zones").innerHTML=[...he].map(e=>'<option value="'+T(e)+'"></option>').join("");_();L();})();
+</script>
+  </body>
+</html>
